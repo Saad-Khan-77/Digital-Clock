@@ -1,0 +1,128 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #f2f2f2;
+  font-family: Arial, sans-serif;
+}
+
+#Container {
+  width: clamp(250px, 60vw, 700px);
+  padding: 1em;
+  background: #f5f5f5;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  font-size: clamp(12px, 2vw, 20px);
+}
+.Time {
+  width: 100%;
+  flex: 0 0 30%; /* 0 shrink, 0 grow, 30% width */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px 20px 0 0;
+  font-size: 3em;
+  font-weight: bold;
+  color: rgb(15 23 42);
+  font-family: "JetBrains Mono", monospace;
+}
+.am-pm {
+  width: 100%;
+  flex: 0 0 12%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 1.5em;
+  color: #666;
+  min-height: 1.5em; /* Reserve minimum height */
+  visibility: visible; /* Use visibility instead of display */
+}
+
+/* When hiding AM/PM, use visibility: hidden instead of display: none */
+.am-pm.hidden {
+  visibility: hidden; /* Keeps the space but hides content */
+}
+
+.Dates {
+  width: 100%;
+  flex: 0 0 20%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 1.2em;
+  color: #444;
+  margin-top: 22px;
+  margin-bottom: 7px;
+}
+
+.toggle-btn {
+  width: 100%;
+  flex: 1; /* Remaining children share leftover space equally */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 1.8em;
+  padding: 0.5em 1em;
+}
+
+#toggle-btn {
+  margin-inline: 10px;
+}
+
+#twelve {
+  font-size: 14px;
+  color: black;
+}
+
+#twenty4 {
+  font-size: 14px;
+  color: black;
+}
+
+#num-Date {
+  margin-left: 5px;
+}
+#day {
+  margin-left: 5px;
+}
+
+.saperate {
+  margin-bottom: 30px;
+  width: 5rem;
+  height: 1px;
+  background-image: linear-gradient(to right, var(--tw-gradient-stops));
+  --tw-gradient-from: transparent;
+  --tw-gradient-to: rgb(0 0 0 / 0);
+  --tw-gradient-stops: var(--tw-gradient-from), #cbd5e1, var(--tw-gradient-to);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Scale root font-size based on container width */
+@media (max-width: 600px) {
+  #Container {
+    font-size: 3vw; /* Smaller screens → smaller base font */
+  }
+}
+
+@media (min-width: 601px) {
+  #Container {
+    font-size: 18px; /* Normal desktop base font */
+  }
+}
